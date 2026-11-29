@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/png" sizes="32x32" href="/share-icon.png">
+<meta name="description" content="Wapitee Share · 报告分享平台">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@page { size: auto; margin: 0; }
+@media print {
+  .wpt-bubble, .wpt-fab { display: none !important; }
+  .wpt-edit, .wpt-changed { background: transparent !important; outline: none !important; box-shadow: none !important; }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linccy's 2do</title>
+<style>
+:root{
+  --bg:#F7F3EC; --card:#FFFDF9; --ink:#4A4540; --ink2:#8A8278;
+  --sage:#A9BCA4; --sage-bg:#EEF3EC; --sage-dk:#6F8A6A;
+  --blue:#A8B8C8; --blue-bg:#EEF2F6; --blue-dk:#64798E;
+  --rose:#D4AFAF; --rose-bg:#F8EFEF; --rose-dk:#A87878;
+  --line:#E8E0D4; --shadow:0 1px 4px rgba(90,80,70,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:20px}
+h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+h1 .accent{color:var(--rose-dk)}
+.datenav{display:flex;align-items:center;gap:8px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;box-shadow:var(--shadow)}
+.datenav button{border:none;background:none;font-size:16px;cursor:pointer;color:var(--ink2);padding:2px 8px;border-radius:50%}
+.datenav button:hover{background:var(--sage-bg);color:var(--sage-dk)}
+.datenav .dt{font-size:14px;font-weight:600;min-width:150px;text-align:center}
+.todaybtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--ink2);box-shadow:var(--shadow)}
+.todaybtn:hover{color:var(--sage-dk);border-color:var(--sage)}
+.searchbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:22px}
+.searchbar input{flex:1;border:none;outline:none;font-size:15px;background:transparent;color:var(--ink)}
+.searchbar input::placeholder{color:#B9B0A2}
+.searchhint{font-size:12px;color:var(--ink2);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col{border-radius:18px;padding:16px 14px;box-shadow:var(--shadow)}
+.col h2{font-size:15px;font-weight:700;margin:2px 4px 12px;display:flex;align-items:center;gap:8px}
+.col h2 .count{font-size:11px;font-weight:600;background:rgba(255,255,255,.75);border-radius:999px;padding:2px 9px}
+.col.dex{background:var(--sage-bg)} .col.dex h2{color:var(--sage-dk)}
+.col.muzim{background:var(--blue-bg)} .col.muzim h2{color:var(--blue-dk)}
+.col.moonlex{background:var(--rose-bg)} .col.moonlex h2{color:var(--rose-dk)}
+.item{display:flex;align-items:flex-start;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:grab;transition:opacity .15s, transform .1s}
+.item.hot{border-color:#E3B49A;background:#FDF6F0}
+.item.dragging{opacity:.4}
+.item.dropover{border-color:var(--blue);transform:scale(1.01)}
+.item .cb{flex:none;width:19px;height:19px;margin-top:1px;border:2px solid #C9BFB2;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;transition:all .15s;background:#fff}
+.item .cb:hover{border-color:var(--sage-dk)}
+.item.done .cb{background:var(--sage);border-color:var(--sage)}
+.item .txt{flex:1;font-size:14px;line-height:1.55;word-break:break-word}
+.item.done .txt{text-decoration:line-through;color:#B4AB9E}
+.item .del{flex:none;border:none;background:none;color:#CFC6B8;font-size:15px;cursor:pointer;padding:0 2px;visibility:hidden}
+.item:hover .del{visibility:visible}
+.item .del:hover{color:var(--rose-dk)}
+.addbox{display:flex;gap:8px;margin-top:4px}
+.addbox input{flex:1;border:1px dashed #D8CFC0;background:transparent;border-radius:10px;padding:8px 11px;font-size:13px;outline:none;color:var(--ink)}
+.addbox input:focus{border-style:solid;border-color:var(--sage)}
+.addbox button{border:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.addbox button:hover{color:var(--sage-dk)}
+.item.sub{margin-left:26px;background:transparent;border-style:dashed;cursor:default}
+.item.sub .txt{font-size:12.5px;color:#9A9184}
+.empty{font-size:12.5px;color:#B9B0A2;padding:8px 4px 12px;font-style:italic}
+.results{display:none}
+.results.show{display:block}
+.resday{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.resday .d{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.resitem{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:14px;line-height:1.5}
+.resitem .tag{flex:none;font-size:11px;font-weight:600;border-radius:6px;padding:1px 8px}
+.tag.dex{background:var(--sage-bg);color:var(--sage-dk)}
+.tag.muzim{background:var(--blue-bg);color:var(--blue-dk)}
+.tag.moonlex{background:var(--rose-bg);color:var(--rose-dk)}
+.resitem.done .t{text-decoration:line-through;color:#B4AB9E}
+mark{background:#F3E3B3;border-radius:3px;padding:0 1px}
+footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
+.noresult{padding:30px;text-align:center;color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Linccy's <span class="accent">2do</span></h1>
+    <div class="datenav">
+      <button id="prevD" title="前一天">‹</button>
+      <div class="dt" id="dtLabel"></div>
+      <button id="nextD" title="后一天">›</button>
+    </div>
+    <button class="todaybtn" id="todayBtn">回到今天</button>
+  </header>
+  <div class="searchbar">
+    <span>🔍</span>
+    <input id="q" placeholder="搜索全部日期的 todo（支持模糊搜，比如输博主名）">
+    <span class="searchhint">清空搜索返回当天视图</span>
+  </div>
+
+  <div class="cols" id="board"></div>
+  <div class="results" id="results"></div>
+
+  <footer>勾选与编辑保存在本浏览器 · 🔴 为紧急置顶 · 每天早上由哈基米更新当天 todo</footer>
+</div>
+<script>
+const SECTIONS = [
+  {key:"dex",    label:"DEX"},
+  {key:"muzim",  label:"Muzim"},
+  {key:"moonlex",label:"Moonlex"},
+  {key:"other",  label:"其他"}
+];
+const LSKEY = "linccy2do.v1";
+const AVERSION = 7;
+const SEED = {
+ "2026-11-26": {
+  "dex": [
+   "gabrielabernes 终审 Drive 修改版（她说是最后一版）",
+   "marlowe.and.phoenix（Danielle）催反馈：回复审阅时间",
+   "lavielocale 已上线：接受 @dexcamera 共创 + 验收",
+   "sylvana 双平台上线：归档链接 + 广告代码",
+   "Littles Science Play 已发链接+双平台广告代码：归档",
+   "wendy 经纪回复 English ad test（有条件）：细读全文 + 回复",
+   "hewoitsange 催签协议：发更新版合同",
+   "littlechickenstudio 二次跟进置换：回复推进",
+   "Sailingwiththelittles 物流仍无更新：再催发货方",
+   "本周二代可以发货",
+   "二代发货",
+   "roamwithus 收发票",
+   "marlowe.and.phoenix V2视频",
+   "收littlesscienceplay adcode",
+   "pithamtravels V2视频",
+   "Tamar_kursua V3视频 又要剪辑掉unboxing部分",
+   "brookehugcreates 改合同",
+   "letshavefun.mommy 二代发货",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "🔴 lukemiani 明天（周五）上线：今天发折扣码 + 追踪链接给 Shane",
+   "🔴 Matt Johnson 经纪 Ori 催款（全部发票未处理+首付逾期）：回准信 + 盘点未付发票；新发票 CRATERR MJ-4822-MUZ-B 到账",
+   "🔴 Kofi Yeboah L1 设备连不上（第二台故障）：汇总报产品；TechInBlack 转 WhatsApp 联系 Vik",
+   "催产出进度",
+   "Top5Gadgets 脚本",
+   "一大堆Ori手下的付款要处理"
+  ],
+  "moonlex": [
+   "下午两点开会"
+  ]
+ },
+ "2026-11-27": {
+  "dex": [
+   "🔴 lukemiani 今天上线（Muzim）：盯上线 + 收链接/ad code（Shane 已确认收到码链）",
+   "🔴 Sailing 第三次问物流：今天必须给单号/时效答复",
+   "Erika Silva 发来农场视频（和儿子）：审核",
+   "littlechickenstudio 接受置换+含一个月付费使用权：确认条款细节 + 出合同",
+   "tinytanisha.tales 新上门（加拿大 toddler mom，求进合作 list）：初筛回复",
+   "Tamar 回了个 💖（无需动作）"
+  ],
+  "muzim": [
+   "🔴 TechInBlack 设备救砖失败：Vik 已试指引无效、support 未回，Tad 要求周一前解决——今天催产品/support",
+   "🔴 Kofi 设备故障：错误截图已发，转产品（第二台同症状）",
+   "TechInBlack POV 眼镜不同步（navigation 已恢复）：随设备问题一并报产品",
+   "Tech Dad：Ensar 在等 Michael 的 raw 文件链接，继续跟",
+   "Chloe 催进度中：David Manning 视频、Michael Tobin 改稿、Terry 改稿、Connor V2、PhotoJoseph 设备",
+   "付款闭环：Snazzy / Marcus / Matt Gonzalez 付款确认已发 ✅",
+   "Tausif：一个合作机会已婉拒（Chloe 处理）"
+  ],
+  "moonlex": []
+ },
+ "2026-11-30": {
+  "dex": [
+   "🔴 marlowe.and.phoenix：Jess 明天拍摄，烘焙创意 sense-check（早晨松饼+两个女儿）——今天必须回创意确认",
+   "roamwithus £600 发票已到 + 求合作推荐语（media kit 用）：付款 + 回复",
+   "brookehugcreates 合同签回（PDF）：归档 + 安排下一步",
+   "viktoriia_zuker 已取件开拍：记录，等 V1",
+   "marlubijang 周末补拍，下周交新 draft：等稿",
+   "connectedbeginnings 新上门求合作：初筛回复",
+   "Ani Samkharauli（Collab with Dex 平台，beauty/lifestyle）：初筛（疑似不对口）"
+  ],
+  "muzim": [
+   "🔴 TechInBlack 催寄新机 ASAP（救砖失败；他们说出路费住宿可来英国）：今天发替换机 + 回他",
+   "Terry V3 脚本已到（周六）：审核；他们会计会来联系开票",
+   "lukemiani 已上线 ✅：记录链接；SMALL SCREEN INC 发票 #14040（12-27 到期）走付款",
+   "Tausif：Amber 发来视频下载链接（f.io）：审核",
+   "Kofi 设备故障：Chloe 已跟进，等产品侧进展",
+   "PhotoJoseph 黑五忙，下周更新：等"
+  ],
+  "moonlex": []
+ }
+};
+const UPDATES = {
+ "2026-11-30": [
+  {
+   "match": "marlowe.and.phoenix",
+   "done": true,
+   "note": "⏳ 等待视频初稿（创意已确认：早晨松饼+两个女儿，拍摄中）"
+  },
+  {
+   "add": "pithamtravels 修改稿两处微调已反馈 ✅",
+   "done": true,
+   "note": "⏳ 等待终版视频（过了就 green light 上线）"
+  },
+  {
+   "add": "byamandabernardo 视频反馈已发 ✅",
+   "done": true,
+   "note": "⏳ 等待修改版视频"
+  },
+  {
+   "add": "Sailing：已回复物流说明",
+   "done": true,
+   "note": "⏳ 等包裹送达，主动同步物流状态"
+  },
+  {
+   "add": "littlechickenstudio：条款已确认",
+   "done": true,
+   "note": "⏳ 出合同 + 安排发货"
+  },
+  {
+   "add": "wendy：已回复经纪",
+   "done": true,
+   "note": "⏳ 等经纪确认 English ad test 细节"
+  },
+  {
+   "add": "Erika Silva：农场视频反馈已发",
+   "done": true,
+   "note": "⏳ 等待修改版视频（农场视频）"
+  },
+  {
+   "add": "tinytanisha.tales：已回复",
+   "done": true,
+   "note": "⏳ 等待对方回复（候选池）"
+  }
+ ],
+ "2026-11-27": [
+  {
+   "match": "Sailing 第三次问物流",
+   "done": true
+  },
+  {
+   "match": "littlechickenstudio 接受置换",
+   "done": true
+  },
+  {
+   "match": "wendy 经纪回复 English ad test",
+   "done": true
+  },
+  {
+   "match": "Erika Silva 发来农场视频",
+   "done": true
+  },
+  {
+   "match": "tinytanisha.tales 新上门",
+   "done": true
+  },
+  {
+   "match": "lukemiani 今天上线",
+   "done": true
+  }
+ ]
+};
+const ARCHIVE = {
+ "2026-11-25": {
+  "dex": [
+   "本周二代可以发货",
+   "二代发货",
+   "收littlesscienceplay adcode",
+   "gabrielabernes  V2视频反馈",
+   "sylvanagabriela V2视频",
+   "lavielocale V2视频",
+   "Tamar_kursua V3视频 又要剪辑掉unboxing部分",
+   "brookehugcreates 改合同",
+   "letshavefun.mommy 二代发货",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "🔴 Bea TikTok 已上线：记录链接+代码；查欠她的照片素材",
+   "🔴 roamwithus 已上线：接共创 + £600 发票付款",
+   "lavielocale 终版审核（音量/语速已修）",
+   "sylvana 视频+caption 审核",
+   "marzia 合同+NDA 签回：安排发 Dex 2.0",
+   "brookehugcreates 合同签完：发 brief/发货",
+   "Shelby、zekehandmade 礼貌收尾"
+  ],
+  "muzim": [
+   "催产出进度",
+   "Top5Gadgets 脚本",
+   "催付款",
+   "🔴 TechInBlack 设备变砖：转产品/技术支持 + 回他时间表",
+   "Top5Gadgets 脚本审核",
+   "Tech Dad：催 Michael raw 视频链接",
+   "Spencer Scott Pugh：L1 签收，脚本下周",
+   "Terry V2 修改意见已发（确认 USB 直连事实错误是否并入）",
+   "lukemiani 11-26 发布：确认码链已发"
+  ],
+  "moonlex": [
+   "各类型红人list梳理"
+  ],
+  "other": []
+ },
+ "2026-11-24": {
+  "dex": [
+   "本周二代可以发货",
+   "二代发货",
+   "marlowe.and.phoenix 催",
+   "Littles Science Play V3视频审核",
+   "gabrielabernes  V2视频审核",
+   "lavielocale V1视频审核",
+   "Marlubijang V1视频审核",
+   "Tamar V2视频审核",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "🔴 TechInBlack 周一开拍：开通 AI credits（tad4dev@gmail.com）",
+   "🔴 ot.lorena 第三次催：付款/发货给准信",
+   "lavielocale 最新版 Reel 审核",
+   "gabrielabernes Drive 修改版审核",
+   "Tamar_kursua 新 WeTransfer 链接审核",
+   "byamandabernardo 今晚/明天交稿",
+   "hewoitsange 接受精简流程",
+   "lovebloomlearn 确认款已付",
+   "Sailingwiththelittles 查发货单号",
+   "Lindsay Cardoso 回复（Alice 点名）",
+   "johayleen 新上门初筛",
+   "Shelby Matthews 婉拒收尾",
+   "letshavefun.mommy 确认收款闭环",
+   "marzia 周一推进：合同 + 发货"
+  ],
+  "muzim": [
+   "催产出进度",
+   "MIchael Tobin 发来的是looki的invoice？",
+   "催付款",
+   "第三批回款+预算单",
+   "🔴 Desmond Wong 等链接发布（4K 导出走 Ori 口径）",
+   "Matt Johnson 已发布：验收 + 记录链接 + 要 ad code",
+   "Terry Warfield V2 脚本审核",
+   "lukemiani 11-26 发布：发码 + 追踪链接",
+   "Taylor Jackson 款已付闭环",
+   "Tech Dad 款已付闭环（补传素材链接）",
+   "CRATERR $2,500 核实"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-23": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "lovebloomlearn 广告代码",
+   "二代发货",
+   "两个置换合同",
+   "昨天 发了一台二代是谁来着 （那个Sailing）",
+   "lavielocale 给到反馈意见",
+   "Tamar_kursua V1视频 https://we.tl/t-iyczHTSvDJVUrXuX",
+   "pithamtravels V1视频",
+   "sylvanagabriela https://drive.google.com/file/d/1Z8CcKMqInU2FRyhTsEStXCe-qLY7sK2h/view?usp=drivesdk",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "催产出进度",
+   "MIchael Tobin 发来的是looki的invoice？",
+   "催付款",
+   "第三批回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-20": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "lovebloomlearn 广告代码",
+   "二代发货",
+   "两个置换合同",
+   "昨天 发了一台二代是谁来着 （那个Sailing）",
+   "lavielocale 给到反馈意见",
+   "Tamar_kursua V1视频 https://we.tl/t-iyczHTSvDJVUrXuX",
+   "pithamtravels V1视频",
+   "sylvanagabriela https://drive.google.com/file/d/1Z8CcKMqInU2FRyhTsEStXCe-qLY7sK2h/view?usp=drivesdk",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "Littles Science Play（当日重点跟进）",
+   "🔴 Bea caption 改码 + 发票（11-21 发布）",
+   "Sebastian 广告代码 + 发票",
+   "LittlesSciencePlay 视频审核（Drive 链接）",
+   "lavielocale 视频开头反馈",
+   "ot.lorena 逾期付款核查",
+   "marzia 合同推进",
+   "biancacmoraes 新上门口径初筛",
+   "littlechickenstudio 置换推进",
+   "oliviamontre 婉拒执行",
+   "roamwithus 11-23 发布：posting guidelines + tracking link"
+  ],
+  "muzim": [
+   "催产出进度",
+   "MIchael Tobin 发来的是looki的invoice？",
+   "催付款",
+   "第三批回款+预算单",
+   "CRATERR $2,500 付款核实",
+   "Matt Johnson 11-23 发布：追踪链接 + 折扣码"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-18": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "lovebloomlearn 上线",
+   "ania_hold 单号",
+   "二代发货",
+   "两个置换合同",
+   "ivfruitful 婉拒合作",
+   "lavielocale 给到反馈意见",
+   "marlowe.and.phoenix 视频素材审核",
+   "gabrielabernes V2视频反馈",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "催产出进度",
+   "MIchael Tobin 发来的是looki的invoice？",
+   "催付款",
+   "第三批回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-17": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "lovebloomlearn 上线",
+   "ania_hold 单号",
+   "抄送cc blogger",
+   "问Fia Addicks 这个邮件是不是之前合作过的博主",
+   "Alice 要我们的doc？",
+   "lavielocale 给到反馈意见",
+   "marlowe.and.phoenix 视频素材审核",
+   "gabrielabernes 视频反馈",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "催产出进度",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "催付款",
+   "第三批回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-16": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "francesathome_ TT&code&源文件",
+   "ania_hold 单号",
+   "lavielocale 给到反馈意见",
+   "littlesscienceplay V1视频",
+   "sylvanagabriela V1视频反馈",
+   "marlowe.and.phoenix 视频素材审核",
+   "momlifewitherika 脚本创意（农场 姥姥）",
+   "gabrielabernes 视频",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "催产出进度",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "催付款",
+   "第三批回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-13": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "francesathome_ TT&code&源文件",
+   "ania_hold 发货",
+   "marlowe.and.phoenix 特么要打电话-已婉拒",
+   "lavielocale 给到反馈意见",
+   "littlesscienceplay V1视频跟进",
+   "sylvanagabriela V1视频反馈",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "催产出进度",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "techunboxingreviews 脚本 序号23.2",
+   "matt V2视频 序号20.3",
+   "TechlnBlack 老哥V2脚本 序号22.3",
+   "Michael Tobin V2脚本 序号18.3",
+   "Desmond finaldescription 21.4",
+   "第三批回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-12": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "francesathome_ 上线同步",
+   "ania_hold 发货",
+   "littlesscienceplay V1视频跟进",
+   "lovebloomlearn 字幕视频反馈",
+   "lavielocale V1脚本",
+   "marlubijang V2脚本",
+   "lady__nela 脚本反馈",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "blackjacktek V5脚本",
+   "Connor McCaskill V1视频19.3",
+   "Tausif 封面图11.7",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "问zoe回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-11": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "francesathome_ 上线指南",
+   "roamwithus.family V2视频反馈",
+   "lovebloomlearn 加字幕中",
+   "Letshavefun 路由号",
+   "multilingual_nest 提付款",
+   "Otlorena 提付款",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "TechlnBlackV1脚本",
+   "ItsDesmond V2视频",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "tausif提付款",
+   "问zoe回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-10": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "roriandnami 上线同步广告代码",
+   "beahtriss 上线时间安排",
+   "sylvanagabriela 脚本反馈",
+   "pithamtravels 脚本反馈",
+   "beahtriss V3视频带vo 反馈",
+   "roamwithus.family V1视频反馈",
+   "ania_hold 合同修改",
+   "lovebloomlearn 加字幕中",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "软件brief",
+   "TechlnBlackV1脚本",
+   "Lukemiani V3脚本",
+   "docs.google.com",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "问zoe回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-09": {
+  "dex": [
+   "本周二代可以发货",
+   "multilingual_nest adcode",
+   "Wendy 黑五脚本反馈",
+   "beahtriss V2视频反馈",
+   "sylvanagabriela 脚本反馈",
+   "lovebloomlearn 不愿意加字幕",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "ania_hold 合同",
+   "11.10上线博主发指南，做折扣码"
+  ],
+  "muzim": [
+   "软件brief",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "问zoe回款+预算单"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-06": {
+  "dex": [
+   "multilingual_nest adcode",
+   "byamandabernardo 脚本反馈 55",
+   "marlubijang 脚本反馈",
+   "beahtriss V2视频反馈",
+   "物流跟进",
+   "momlifewitherika 跟进 #16477✅",
+   "Tamar_kursua 跟进 #16478✅",
+   "sylvanagabriela 跟进 #16479✅",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "ania_hold 合同"
+  ],
+  "muzim": [
+   "软件brief",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "问zoe回款+预算单",
+   "Desmond V1视频审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-05": {
+  "dex": [
+   "multilingual_nest adcode",
+   "收 montessoriwithmsbri 发票 要走PayPal",
+   "lovebloomlearn 视频反馈",
+   "gabrielabernes 脚本 zoe补充",
+   "lavielocale 上午方向讨论确定后发brief",
+   "物流跟进",
+   "momlifewitherika 跟进 #16477",
+   "Tamar_kursua 跟进 #16478",
+   "sylvanagabriela 跟进 #16479",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "sylvanagabriela 合同",
+   "ania_hold 合同"
+  ],
+  "muzim": [
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "问zoe回款+预算单",
+   "Desmond V1视频审核",
+   "WA +1 781-308-0747",
+   "lukemiani 脚本审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-04": {
+  "dex": [
+   "multilingual_nest adcode",
+   "收 montessoriwithmsbri 发票",
+   "gabrielabernes 脚本反馈",
+   "lovebloomlearn 视频反馈加字幕",
+   "物流跟进",
+   "momlifewitherika 发货",
+   "lavielocale 跟进",
+   "lady__nela 跟进",
+   "Tamar_kursua 发货",
+   "Letshavefun 路由号"
+  ],
+  "muzim": [
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "软件brief",
+   "Tausif 视频审核",
+   "juiceditup 视频审核",
+   "问zoe回款+预算单",
+   "问一下oli交接&回款",
+   "blackprism版权"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-03": {
+  "dex": [
+   "multilingual_nest adcode",
+   "收 montessoriwithmsbri 发票",
+   "wendyinjapan 官网doublecheck",
+   "momlifewitherika 发货",
+   "lady__nela 发货",
+   "Tamar_kursua 发货",
+   "pithamtravels 发货",
+   "Letshavefun 路由号",
+   "周报",
+   "催Jacob付款",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "问zoe回款+预算单",
+   "问一下oli交接"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-11-02": {
+  "dex": [
+   "multilingual_nest adcode",
+   "roriandnami V1视频审核",
+   "francesathome_  V3视频审核",
+   "marlowe.and.phoenix脚本反馈",
+   "lady__nela 合同",
+   "https://www.tiktok.com/@nataliq_nel?_r=1&_t=ZG-9AzCZ6318O8",
+   "Tamar_kursua 合同",
+   "noah.karahman 合同",
+   "pithamtravels 合同",
+   "viktoriia_zuker 合同（不放link）",
+   "lavielocale 发货",
+   "预算单核对",
+   "Letshavefun 路由号",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "Tausif、MJ、DM产出审核提报",
+   "JuicedItUp V2视频审核",
+   "YTB 广告协作跟进",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "Matt Johnson V1视频审核",
+   "David 完整脚本审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-30": {
+  "dex": [
+   "multilingual_nest adcode",
+   "francesathome_  V1视频审核",
+   "黑五list填报",
+   "bri上线同步",
+   "olya上线同步",
+   "marlubijang 发货",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "muzim第二批硬件提报付款",
+   "TechMagnet 问能不能欧元",
+   "Jacob 汇报",
+   "YTB 广告协作跟进",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "Matt Johnson V1视频审核",
+   "David 完整脚本审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-29": {
+  "dex": [
+   "multilingual_nest adcode",
+   "francesathome_  V1视频审核",
+   "Spam 捞邮件",
+   "olya_stefurak还差TT没发，要code",
+   "bri上线同步",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同"
+  ],
+  "muzim": [
+   "muzim第二批硬件提报付款",
+   "YTB 广告协作跟进",
+   "人脸识别、搜索准确度优化版本已上线，同步给博主验证",
+   "Matt Johnson V1视频审核",
+   "connor 问题跟进"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-28": {
+  "dex": [
+   "noah.karahman 开完周会确认老品还是新品",
+   "viktoriia_zuker 放bio的问题",
+   "Olya ready",
+   "Montessoriwithmsbri ready",
+   "Deborah Kewley V1视频反馈",
+   "daniellamfernandez 新品合同",
+   "hewoitsange 新品合同",
+   "zekehandmade 改合同",
+   "playtimeaftercorporate 合同",
+   "starletshay（二代） 合同",
+   "gabrielabernes  物流跟进",
+   "multilingual_nest 跟进新品复投",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查brief",
+   "新回款批次 提付款"
+  ],
+  "muzim": [
+   "muzim第二批硬件提报付款",
+   "YTB 广告协作跟进",
+   "techunboxingreviews",
+   "签合同",
+   "审核标题",
+   "Matt Johnson V1视频审核",
+   "connor 问题跟进",
+   "周报ㅠㅠ"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-27": {
+  "dex": [
+   "roriandnami  设备问题跟进",
+   "Deborah Kewley V1视频反馈",
+   "olya_stefurak 视频反馈",
+   "marlubijang 改合同",
+   "momlifewitherika 合同",
+   "starletshay（二代） 合同",
+   "playtimeaftercorporate 合同",
+   "Wendyinjapan 上线",
+   "gabrielabernes  发货",
+   "multilingual_nest 跟进新品复投（pending）",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查brief",
+   "后台捞：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp"
+  ],
+  "muzim": [
+   "第二批硬件提付款",
+   "YTB 广告协作跟进",
+   "techunboxingreviews",
+   "审核标题"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-26": {
+  "dex": [
+   "wendy V2视频",
+   "byamandabernardo 脚本",
+   "roriandnami  设备问题跟进",
+   "lavielocale 改合同",
+   "zekehandmade 合同",
+   "multilingual_nest 跟进新品复投",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查brief",
+   "新回款批次 提付款",
+   "后台捞：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp"
+  ],
+  "muzim": [
+   "Zoe开预算单",
+   "Connor McCaskill 问题反馈",
+   "Taylor  link和code",
+   "Matt Gonzalez 提付款（等回款）",
+   "snazzy付款",
+   "YTB 广告协作跟进",
+   "techunboxingreviews 签合同"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-23": {
+  "dex": [
+   "starletshay（二代） 合同",
+   "playtimeaftercorporate 合同",
+   "lavielocale 合同",
+   "lovebloomlearn  V2脚本审核",
+   "sonia21上线同步",
+   "multilingual_nest 跟进新品复投 可能pending",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查brief",
+   "新回款批次 提付款",
+   "后台捞了：",
+   "lifebykacagan 197k",
+   "noah.karahman 240k 瑞典",
+   "karandinho 180k 神秘男子",
+   "brookehugcreates 1712 俩娃",
+   "midwesttravelmama 111k 公路旅行",
+   "apixelados_ 122k 西班牙很久没更新"
+  ],
+  "muzim": [
+   "Zoe开预算单",
+   "Matt Gonzalez 提付款（等回款）",
+   "snazzy付款",
+   "TechlnBlack 发brief",
+   "Connor McCaskill 问题反馈（下周）",
+   "Juiceditup V1视频审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-22": {
+  "dex": [
+   "starletshay（二代） 合同",
+   "multilingual_nest 跟进新品复投",
+   "montessoriwithmsbri 视频审核",
+   "roriandnami 脚本审核",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查brief",
+   "新回款批次 提付款",
+   "AMZ 链接同步",
+   "sonia上线",
+   "playtimeaftercorporate 合同",
+   "后台捞：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp"
+  ],
+  "muzim": [
+   "Matt Gonzalez 提付款（等回款）",
+   "Zoe开预算单",
+   "snazzy付款",
+   "硬件+软件博主反馈整理发到大群",
+   "YTB广告协作通知",
+   "Matt Johnson问题反馈",
+   "Top5 合同",
+   "juiceditup这个私人。。",
+   "Connor McCaskill 问题反馈"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-21": {
+  "dex": [
+   "starletshay（二代） 合同",
+   "multilingual_nest 跟进新品复投",
+   "bringingupthebullys 合同",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查一下发brief",
+   "新回款批次 提付款",
+   "AMZ 链接同步",
+   "后台捞：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp"
+  ],
+  "muzim": [
+   "Matt Gonzalez 提付款（等回款）",
+   "snazzy付款",
+   "Taylor Jackson description审核",
+   "Tausif Hussain 视频审核",
+   "lukemiani 脚本审核",
+   "第二批确认",
+   "开发票"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-20": {
+  "dex": [
+   "deborahlivingkewley 脚本审核",
+   "wendyinJapan V1视频审核",
+   "calasonia_21 ready上线",
+   "marlubijang 合同",
+   "lavielocale 合同",
+   "gabrielabernes 合同",
+   "starletshay（二代） 合同",
+   "multilingual_nest 跟进新品复投",
+   "roamwithus.family marlowe.and.phoenix",
+   "littlesscienceplay 发货",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查一下发brief",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp",
+   "littlesscienceplay 1K STEM小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "待上线博主视频口径核查",
+   "Matt Gonzalez 提付款（等回款）",
+   "Snazzy pending",
+   "Top5Gadgets 催",
+   "Juiceditup 催退件"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-19": {
+  "dex": [
+   "calasonia_21 ready上线",
+   "marlubijang 合同",
+   "lavielocale 合同",
+   "gabrielabernes 合同",
+   "starletshay（二代） 合同",
+   "multilingual_nest 跟进新品复投",
+   "abyanhadiazhar 不能白名单",
+   "第十二批红人预算单填写（新落地）",
+   "新落地博主检查一下发brief",
+   "roamwithus.family 发货",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp",
+   "littlesscienceplay 1K STEM小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "待上线博主视频口径核查",
+   "Matt Gonzalez 提付款（等回款）",
+   "Taylor JacksonV3视频待oli反馈",
+   "Snazzy pending"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-16": {
+  "dex": [
+   "calasonia_21 V3视频审核",
+   "littlesscienceplay 合同",
+   "gabrielabernes 合同",
+   "lavielocale 合同",
+   "starletshay（二代） 合同",
+   "marlowe.and.phoenix 改合同",
+   "multilingual_nest 跟进新品复投",
+   "abyanhadiazhar 不能白名单",
+   "第十二批红人预算单填写（新落地）",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp",
+   "littlesscienceplay 1K STEM小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "Spencer 提付款",
+   "Matt Gonzalez 提付款（等回款）",
+   "Taylor JacksonV3视频待oli反馈",
+   "Snazzy pending",
+   "Juiceditup 脚本通过&退货跟进",
+   "替换件物流送达 同步"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-15": {
+  "dex": [
+   "francesathome_ 合同",
+   "starletshay（二代） 合同",
+   "littlesscienceplay 合同",
+   "ivfruitful 改合同",
+   "marlowe.and.phoenix 改合同",
+   "calasonia_21 V2视频反馈",
+   "multilingual_nest 跟进新品复投",
+   "abyanhadiazhar 不能白名单",
+   "WendyinJapan 脚本审核",
+   "saron付款",
+   "第十二批红人预算单填写（新落地）",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp",
+   "littlesscienceplay 1K STEM小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "Spencer 提付款（催发票）",
+   "Matt Gonzalez 提付款（等回款）",
+   "Taylor JacksonV3视频审核",
+   "Chloe 合同审核*2",
+   "Snazzy pending",
+   "Spencer 合同审核",
+   "Juiceditup 催产出和退货"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-14": {
+  "dex": [
+   "francesathome_ 合同",
+   "starletshay（二代） 合同",
+   "olya_stefurak 发货",
+   "roriandnami 发货",
+   "Beahtriss 发货",
+   "calasonia_21 V2视频审核",
+   "multilingual_nest 跟进新品复投",
+   "abyanhadiazhar 不能白名单",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp",
+   "littlesscienceplay 1K STEM小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "Spencer 提付款（等发票）",
+   "Matt Gonzalez 提付款（等回款）",
+   "snazzy价格提报全播6w 插播3min 3w",
+   "Desmond 11月中下旬不确定",
+   "Taylor JacksonV3视频审核",
+   "JuicedItUp V2脚本反馈",
+   "blackjacktek 被催付款了"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal",
+   "Stu’s Reviews  或许可以做cybopal？人体工学椅https://youtu.be/8gFdropIr60?si=w2Hrm6Y5-CgqKyCa"
+  ]
+ },
+ "2026-10-13": {
+  "dex": [
+   "ivfruitful 合同",
+   "roriandnami 合同",
+   "roamwithus.family 合同",
+   "starletshay（二代） 合同",
+   "montessoriwithmsbri 发货",
+   "beahtriss 改合同",
+   "multilingual_nest 谈新品复投",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生 已fp",
+   "heatherraeblue 190K 已fp",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA 已fp",
+   "littlesscienceplay 1K STEM小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "Spencer 提付款（等发票）",
+   "Matt Gonzalez 提付款（等回款）",
+   "JuicedItUp V2脚本反馈",
+   "blackjacktek 被催付款了"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal"
+  ]
+ },
+ "2026-10-12": {
+  "dex": [
+   "ivfruitful 合同跟进",
+   "starletshay（二代） 合同",
+   "olya_stefurak 发货",
+   "beahtriss 改合同",
+   "multilingual_nest 谈新品复投",
+   "后台捞了这些：",
+   "fifteenblades 123K 口腔医生",
+   "heatherraeblue 190K",
+   "lavielocale 4.5K us mom在fr 写儿童读物",
+   "jasminalejo_  1.3K 自带idea",
+   "marlubijang 6.4K 韩国&委内瑞拉 base CA",
+   "littlesscienceplay 1K 小孩科学科普",
+   "abyanhadiazhar 143K base US，三岁小孩口吻发私信ㅎㅎㅎ",
+   "taylordgarcia 5.6K 丈夫说西班牙语",
+   "roriandnami 3.2K TT 马来西亚槟城"
+  ],
+  "muzim": [
+   "Spencer 提付款（等发票）",
+   "Matt Gonzalez 提付款（等回款）",
+   "ORI 一大堆付款发票？？",
+   "JuicedItUp V2脚本反馈"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal"
+  ]
+ },
+ "2026-10-10": {
+  "dex": [
+   "Deborah Kewley 发货 #16159",
+   "byamandabernardo 物流确认",
+   "Pena 付款",
+   "beahtriss 合同",
+   "montessoriwithmsbri  合同",
+   "olya_stefurak 合同",
+   "ivfruitful 合同(dc中)",
+   "olya_stefurak 脚本反馈",
+   "后台博主fp 长辈博主fp"
+  ],
+  "muzim": [
+   "Spencer 提付款（等发票）",
+   "Matt Gonzalez 提付款",
+   "ORI 一大堆付款发票？？",
+   "Taylor jackson V3视频要反馈"
+  ],
+  "moonlex": [],
+  "other": [
+   "YCImaging 或许可以做cybopal"
+  ]
+ },
+ "2026-10-09": {
+  "dex": [
+   "calasonia_21 视频反馈",
+   "lovebloomlearn 脚本反馈",
+   "Wendy 万圣节脚本反馈",
+   "Pena 付款",
+   "Deborah Kewley 合同",
+   "beahtriss 合同",
+   "montessoriwithmsbri  合同",
+   "Sailingwiththelittles 合同",
+   "后台博主fp 长辈博主fp",
+   "Ot lorena 同步一下接受共创"
+  ],
+  "muzim": [
+   "Spencer 提付款",
+   "Matt Gonzalez 提付款",
+   "ORI 一大堆付款发票？？",
+   "Taylor jackson V3视频要反馈"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-10-08": {
+  "dex": [
+   "calasonia_21 视频审核",
+   "multilingual_nest 视频加一个CTA可以上线 11th前",
+   "lovebloomlearn 脚本审核",
+   "Wendy 万圣节脚本审核",
+   "Pena 付款",
+   "Deborah Kewley 合同",
+   "beahtriss 合同",
+   "montessoriwithmsbri  合同"
+  ],
+  "muzim": [
+   "Spencer 提付款",
+   "Matt Gonzalez 提付款",
+   "Spencer 改合同",
+   "Michael Tobin  脚本审核",
+   "lukemiani V2脚本审核",
+   "Connor 脚本审核",
+   "Marcus 视频终稿审核",
+   "同步 替换件物流单号",
+   "ORI 一大堆付款发票？？"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-10-01": {
+  "dex": [
+   "calasonia_21 视频审核",
+   "Ot lorena上线"
+  ],
+  "muzim": [
+   "Spencer 提付款",
+   "Spencer 改合同",
+   "ORI 合同审核+签署",
+   "marcustechnology 硬件，序号9.6，V2视频 反馈",
+   "David Manning 软件，序号17.2，V1脚本 反馈"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-09-24": {
+  "dex": [
+   "新品博主 pitch（老年群体）",
+   "找万圣节博主",
+   "九月博主催产出",
+   "后台置换跟进",
+   "marlowe.and.phoenix（ £500 待做合同）",
+   "montessoriwithmsbri",
+   "beahtriss 砍价 要黄色的（等TT账号做合同）",
+   "deborahlivingkewley",
+   "anavdvl",
+   "后台捞置换",
+   "Ot lorena视频审核，反馈（可以发了 上线指南）",
+   "Wendy 万圣节方案审核",
+   "Sailingwiththelittles 新品置换 做合同",
+   "multilingual_nest  V1视频审核反馈",
+   "saron （退回博主）邮件跟进"
+  ],
+  "muzim": [
+   "ORI 合同审核+签署",
+   "Spencer硬件做合同",
+   "TechMagnet 终稿反馈 hold住不上线",
+   "Marcus 视频反馈",
+   "David 脚本反馈",
+   "Tech dad 版权到期 选择嵌入",
+   "软件提付款",
+   "Spencer Scott Pugh 等发票",
+   "ItsDesmond"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进 发给",
+   "trent@palettemgmt.com.来签署",
+   "可以考虑做cbp",
+   "AlexGTech",
+   "Tech TRX",
+   "GadgetGuy"
+  ]
+ },
+ "2026-09-23": {
+  "dex": [
+   "新品博主 pitch（老年群体）",
+   "找万圣节博主",
+   "九月博主催产出",
+   "后台置换跟进",
+   "marlowe.and.phoenix",
+   "montessoriwithmsbri",
+   "beahtriss 砍价",
+   "deborahlivingkewley",
+   "anavdvl",
+   "后台捞置换",
+   "mmkhan2020 砍价跟进2000",
+   "Sailingwiththelittles 新品置换 做合同",
+   "saron （退回博主）邮件跟进",
+   "multilingual_nest  V1视频审核反馈"
+  ],
+  "muzim": [
+   "ORI 合同审核+签署",
+   "Spencer硬件做合同",
+   "TechMagnet 终稿反馈 hold住不上线",
+   "Marcus 视频反馈",
+   "David 脚本反馈",
+   "Tech dad 版权到期 选择嵌入",
+   "软件提付款",
+   "Spencer Scott Pugh 等发票",
+   "ItsDesmond"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进 发给",
+   "trent@palettemgmt.com.来签署",
+   "可以考虑做cbp",
+   "AlexGTech",
+   "Tech TRX",
+   "GadgetGuy"
+  ]
+ },
+ "2026-09-22": {
+  "dex": [
+   "新品博主 pitch（老年群体）",
+   "找万圣节博主",
+   "九月博主催产出",
+   "后台置换跟进",
+   "marlowe.and.phoenix",
+   "montessoriwithmsbri",
+   "beahtriss",
+   "后台捞置换",
+   "mmkhan2020 砍价",
+   "saronwilkie 关税",
+   "lovebloomlearn 发新的合同"
+  ],
+  "muzim": [
+   "ORI 合同审核+签署",
+   "Spencer  WA和Henri直接沟通 下午⌛️",
+   "TechMagnet 终稿审核 hold住不上线",
+   "Marcus 视频审核",
+   "David 脚本审核",
+   "Tech Dad 和 Matt Gonzalez（请求审核二剪切片"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进",
+   "可以考虑做cbp",
+   "AlexGTech",
+   "Tech TRX",
+   "GadgetGuy"
+  ]
+ },
+ "2026-09-21": {
+  "dex": [
+   "新品博主 pitch（老年群体）",
+   "九月博主催进度",
+   "后台置换跟进",
+   "marlowe.and.phoenix",
+   "montessoriwithmsbri",
+   "beahtriss",
+   "后台捞置换",
+   "saronwilkie 关税"
+  ],
+  "muzim": [
+   "ORI 合同审核+签署",
+   "Spencer  WA和Henri直接沟通 下午⌛️",
+   "TechMagnet 终稿审核 hold住不上线（？）"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进"
+  ]
+ },
+ "2026-09-20": {
+  "dex": [
+   "新品博主捞捞 pitch（老年群体）",
+   "九月博主催进度",
+   "后台捞置换",
+   "marlowe.and.phoenix 英国很萌姐妹俩",
+   "montessoriwithmsbri",
+   "beahtriss 在森林 这个很好 争取谈下",
+   "anavdvl",
+   "deborahlivingkewley 韩英双语"
+  ],
+  "muzim": [
+   "ORI 合同签署",
+   "Techdad V2视频反馈",
+   "marcustechnology V1视频反馈",
+   "Spencer 发票下载 收集反馈同步",
+   "Blackjacktek IFAV2视频反馈",
+   "回blackprism的WA"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进"
+  ]
+ },
+ "2026-09-18": {
+  "dex": [
+   "新品博主捞捞 pitch（老人）",
+   "九月博主催进度"
+  ],
+  "muzim": [
+   "techmagnet 视频反馈",
+   "Techdad V2视频审核",
+   "marcustechnology V1视频审核",
+   "Spencer 发票下载 收集反馈同步",
+   "Blackjacktek IFAV2视频审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进"
+  ]
+ },
+ "2026-09-17": {
+  "dex": [],
+  "muzim": [
+   "techmagnet 视频审核",
+   "Blackjacktek IFA视频审核"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进"
+  ]
+ },
+ "2026-09-16": {
+  "dex": [
+   "推进度",
+   "Sourcing",
+   "wendy半年框合同跟进",
+   "ot.lorena 视频审核反馈"
+  ],
+  "muzim": [
+   "Taylor V1视频反馈",
+   "TechMagnet V2视频反馈",
+   "Spencer要发票提付款",
+   "SanDisk 提报价格",
+   "Juiceditup 脚本审核",
+   "第二批博主通知 机器接口无法使用",
+   "Desmond？？？还推不推",
+   "长视频源文件"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进",
+   "will提报"
+  ]
+ },
+ "2026-09-15": {
+  "dex": [
+   "推进度",
+   "Sourcing",
+   "wendy半年框合同跟进",
+   "ot.lorena 视频审核"
+  ],
+  "muzim": [
+   "Taylor V1视频反馈",
+   "TechMagnet V2视频反馈",
+   "Techdad V1视频反馈反馈",
+   "Spencer要发票提付款",
+   "SanDisk 提报价格",
+   "TechMagnet 视频审核",
+   "Juiceditup 视频审核",
+   "第二批博主通知 机器接口无法使用",
+   "Desmond？？？还推不推",
+   "长视频源文件"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 合同跟进",
+   "will提报"
+  ]
+ },
+ "2026-09-14": {
+  "dex": [
+   "要博主发票 提付款",
+   "新品博主要签NDA",
+   "下午根据上线日历催进度",
+   "wendy半年框合同+NDA",
+   "letshavefun.mommy 还要改合同......"
+  ],
+  "muzim": [
+   "Blackprism CTA放在caption，可以上线",
+   "第二批五位博主物流都送到了，提醒签收，催脚本",
+   "Taylor V1视频审核",
+   "TechMagnet V2视频审核",
+   "Techdad V1视频反馈反馈",
+   "blackjacktek V2脚本反馈",
+   "Tausif 脚本反馈",
+   "juiceditup脚本反馈",
+   "Blackjacktek IFA合同",
+   "desmond 开发票"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa 做合同"
+  ]
+ },
+ "2026-09-11": {
+  "dex": [
+   "ot.lorena V2脚本审核✅反馈✅",
+   "tiffalllday 脚本审核✅反馈✅",
+   "Sailingwiththelittles跟进（置换，已有idea）",
+   "letshavefun.mommy半年框合同修改 ND已发"
+  ],
+  "muzim": [
+   "Blackprism V1视频反馈",
+   "asherintech 新建联跟进",
+   "Techdad V1视频审核",
+   "Spencer reel审核",
+   "blackjacktek V2脚本审核",
+   "Tausif 脚本审核",
+   "原视频GoogleDrive",
+   "techdad付款情况确认",
+   "硬件一批开发票"
+  ],
+  "moonlex": [],
+  "other": [
+   "持续跟进",
+   "sourcing"
+  ]
+ },
+ "2026-09-10": {
+  "dex": [
+   "letshavefun.mommy半年框合同",
+   "byamandabernardo 发货 要搬家 先不发",
+   "lovebloomlearn 做合同$1500",
+   "wendyinJapan 谈半年框",
+   "calasonia_21 问问寄送啥情况"
+  ],
+  "muzim": [
+   "desmond待上线&硬件合作商量",
+   "Blackprism 硬件视频审核",
+   "快速推YTB 博主进度"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-09-09": {
+  "dex": [
+   "九月博主持续跟进⚠️",
+   "byamandabernardo 跟进合同修改完的进度",
+   "ot.lorena脚本审核"
+  ],
+  "muzim": [
+   "snazzy、spencer上线同步",
+   "techdad问货币",
+   "SanDisk推进",
+   "Blackjacktek 脚本反馈",
+   "Desmond V1视频审核✅",
+   "marcustechnology 脚本审核",
+   "TechMagnet V1 视频审核✅ 反馈✅"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa",
+   "thewillwebster 跟进砍价"
+  ]
+ },
+ "2026-09-08": {
+  "dex": [
+   "ot.lorena 脚本审核✅反馈✅",
+   "byamandabernardo 改合同",
+   "复投博主发pitch",
+   "九月博主推进 签合同寄送"
+  ],
+  "muzim": [
+   "上线日历",
+   "硬件brief检查",
+   "Blackjacktek 脚本审核✅反馈⌛️"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa",
+   "thewillwebster"
+  ]
+ },
+ "2026-09-07": {
+  "dex": [
+   "sailing.with.the.little 跟进"
+  ],
+  "muzim": [
+   "硬件brief 同步（特别是juiced）",
+   "Juiced 硬件脚本审核✅反馈✅",
+   "techdad 脚本审核✅反馈✅",
+   "Luke 脚本反馈✅"
+  ],
+  "moonlex": [],
+  "other": [
+   "Follow up：",
+   "trentevolaa",
+   "thewillwebster"
+  ]
+ },
+ "2026-09-04": {
+  "dex": [
+   "提付款"
+  ],
+  "muzim": [
+   "jacob付款",
+   "周报",
+   "上线日历",
+   "推产出"
+  ],
+  "moonlex": [],
+  "other": [
+   "Follow up：",
+   "trentevolaa",
+   "thewillwebster"
+  ]
+ },
+ "2026-09-03": {
+  "dex": [
+   "复投博主list Dex新品红人复投list"
+  ],
+  "muzim": [
+   "JZ方案沟通：砍人、出镜、投广、拍摄时间",
+   "Tausif WA号码check",
+   "Marcus IFA  +46 76 165 4992 报价待确认",
+   "juiceditup要硬件brief",
+   "Snazzy V2视频审核",
+   "Luke v1脚本审核",
+   "Spencer V3视频审核",
+   "催催ori 反馈desmond的视频",
+   "Tausif 设备问题"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa",
+   "thewillwebster 跟进"
+  ]
+ },
+ "2026-09-02": {
+  "dex": [
+   "九月tech博主",
+   "multilingual_nest合同修改"
+  ],
+  "muzim": [
+   "JZ方案提报（六个博主重复&链接更新）",
+   "红人设备使用感受反馈汇总",
+   "PhotoJoseph一大堆技术问题回复",
+   "Tech dad体验反馈",
+   "单号同步",
+   "Tausif IFA  (+1) 905-699-1020",
+   "Michael Tobin 重新合作 goc那边pending"
+  ],
+  "moonlex": [],
+  "other": [
+   "trentevolaa",
+   "thewillwebster pitch"
+  ]
+ },
+ "2026-09-01": {
+  "dex": [
+   "核心创意提炼总结",
+   "九月tech博主",
+   "周报"
+  ],
+  "muzim": [
+   "Desmond V1视频反馈",
+   "Matt Gonzalez V2视频反馈",
+   "Tausif 脚本反馈",
+   "JZ方案提报",
+   "SANDISK 合作机会分析（周五周会）",
+   "PhotoJoseph一大堆技术问题",
+   "Luke v1脚本审核",
+   "Tech dad问题反馈"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-31": {
+  "dex": [
+   "pena上线同步",
+   "meow上线同步",
+   "thingsweboughtreviews 上线同步 要code",
+   "Tiffany 、ot要单号 已同步",
+   "新建联置换Creativelyemi 跟进"
+  ],
+  "muzim": [
+   "硬件brief 重新强调KSP",
+   "Leo 等回复拉群+39 346 47 85 711",
+   "marcustechnology  脚本审核✅（IFA）反馈✅",
+   "blackprism脚本审核✅反馈✅",
+   "Tausif V1脚本审核✅反馈✅",
+   "Desmond V1视频审核⌛️ 反馈✅",
+   "Matt Gonzalez 视频审核✅反馈✅",
+   "JuicedItUp 合同修改",
+   "Tausif 去IFA沟通",
+   "Zoe 预算单",
+   "软件已上线博主提报付款"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-28": {
+  "dex": [
+   "Nest 合同修改",
+   "九月博主安排发货 找cc要单号",
+   "Tiffany发货"
+  ],
+  "muzim": [
+   "techdad拍摄方向确认",
+   "硬件卖点梳理",
+   "PhotoJoseph techmagnet物流同步",
+   "寄送地址整理"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-27": {
+  "dex": [
+   "九月红人收集地址&发货",
+   "pena上线指南",
+   "Meow 发上线指南",
+   "cc视频审核",
+   "playtimeaftercorporate 合同修改"
+  ],
+  "muzim": [
+   "周会报告红人板块",
+   "第二批博主落地、整理地址",
+   "Snazzy V1视频审核✅反馈✅",
+   "Blackprism V2脚本审核✅反馈✅",
+   "Marcus V2脚本审核✅反馈✅",
+   "Matt V1视频审核✅反馈✅"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-26": {
+  "dex": [
+   "九月红人收集地址&发货",
+   "做合同",
+   "lovebloomlearn",
+   "byamandabernardo",
+   "tiffalllday",
+   "multilingual_nest",
+   "playtimeaftercorporate",
+   "Pena 终稿审核✅反馈✅",
+   "playtimeaftercorporate 地址✅做合同✅",
+   "九月落置换*3"
+  ],
+  "muzim": [
+   "跟进产出进度",
+   "Spencer V2视频审核✅反馈✅",
+   "催OLI审核↑",
+   "物流跟进",
+   "付款"
+  ],
+  "moonlex": [],
+  "other": [
+   "跟进邮件进度"
+  ]
+ },
+ "2026-08-25": {
+  "dex": [
+   "原九月红人 评估质量看看要不要做二代",
+   "Gabi V2视频审核✅上线指南✅"
+  ],
+  "muzim": [
+   "blackjacktek合同第二次修改",
+   "物流进度跟进（等回复中）",
+   "juiced上线同步"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-24": {
+  "dex": [
+   "ot.lorena 修改合同（有机权6个月）",
+   "thingsweboughtreviews V1视频审核✅反馈✅",
+   "Pena V2视频审核✅ 反馈✅",
+   "Momma & Meow V1视频审核✅ 反馈✅",
+   "letshavefun.mommy上线运营群同步⌛️",
+   "saronwilkie 和她取消合作"
+  ],
+  "muzim": [
+   "关注&followup所有博主的产出进度",
+   "muzim追回款⌛️--Tamas付款",
+   "blackprism硬件脚本审核✅反馈✅",
+   "Juiceditup V2视频审核✅反馈✅",
+   "marcustechnology 脚本审核✅ 反馈✅",
+   "Matt Gonzalez脚本审核✅ 反馈✅",
+   "TechMagnet 脚本审核✅反馈✅"
+  ],
+  "moonlex": [],
+  "other": [
+   "看邮件整理目前进度"
+  ]
+ },
+ "2026-08-22": {
+  "dex": [],
+  "muzim": [
+   "techdad上线同步✅",
+   "juiced✅、spencer✅视频反馈"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-21": {
+  "dex": [
+   "byamandabernardo 创意审核✅",
+   "saronwilkie tmd.....",
+   "评估九月博主质量和档期"
+  ],
+  "muzim": [
+   "blackprism付款⚠️（等回款）",
+   "催oli审核",
+   "marcustechnology 脚本审核⌛️",
+   "Ori 合同对明细"
+  ],
+  "moonlex": [],
+  "other": [
+   "官网学习 产品了解",
+   "list查重 sourcing"
+  ]
+ },
+ "2026-08-20": {
+  "dex": [
+   "一大堆九月博主做合同 发货排期 评估博主质量和排期",
+   "saronwilkie关税问题 问Kevin",
+   "ot.lorena砍价 看权益"
+  ],
+  "muzim": [
+   "blackprism付款⚠️（等回款）",
+   "Juicedityp V1视频审核✅ 反馈⌛️",
+   "Spencer V1视频审核✅反馈⌛️",
+   "TechMagnet V1脚本审核✅反馈⌛️",
+   "Snazzy V1脚本反馈⌛️",
+   "Blackjacket 合同 地址 发brief",
+   "物流进度*2（清关中等一下）",
+   "blackprism物流文件"
+  ],
+  "moonlex": [],
+  "other": [
+   "官网学习 产品了解",
+   "list查重 sourcing"
+  ]
+ },
+ "2026-08-19": {
+  "dex": [
+   "下半年销售时间线梳理",
+   "新建联置换博主playtimeaftercorporate 、hayson_ysh 、follow up",
+   "一大堆九月博主做合同 发货排期 评估博主质量和排期",
+   "梳理九月排期和上线博主数量",
+   "Pena V2视频审核⌛️ 反馈⌛️",
+   "brief打不开？？",
+   "byamandabernardo 要idea"
+  ],
+  "muzim": [
+   "Spencer V1视频审核⌛️反馈⌛️",
+   "TechMagnet V1脚本审核⌛️反馈⌛️",
+   "Juicedityp V1视频审核✅ 反馈⌛️",
+   "硬件物流情况同步：1ZA06B016807228504、1ZA06B016811719912",
+   "muzim硬件：https://www.youtube.com/@linkingyourthinking/videos",
+   "Helli 可能婉拒muzim合作",
+   "建联新博主 二批硬件",
+   "博主物流已送达提醒：Tausif✅、techdad✅",
+   "Blackprism 协助清关打电话：40723154920"
+  ],
+  "moonlex": [],
+  "other": [
+   "官网学习 产品了解",
+   "list查重 sourcing"
+  ]
+ },
+ "2026-08-18": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-17": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-15": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-14": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-13": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-12": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-11": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-10": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-06": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-05": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-04": {
+  "dex": [],
+  "muzim": [
+   "BRIEF 修改",
+   "brief学习 Muzim X Content Brief  Muzim Twitter 传播策略（ V2）",
+   "M blackprism 关税信息✅",
+   "D 置换博主返回idea整理 8月红人视频初稿汇总（2026）",
+   "D 合同（档期九月）：starletshay",
+   "D 付费博主follow up（两个席位）",
+   "D 找cc要单号"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-08-03": {
+  "dex": [
+   "置换博主返回idea整理 8月红人视频初稿汇总（2026）",
+   "MUZIM合同",
+   "MUZIM地址 已催",
+   "7月"
+  ],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-20": {
+  "dex": [
+   "sourcing*10"
+  ],
+  "muzim": [
+   "13位博主落地 梳理价格 再砍砍"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-21": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-22": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-23": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-24": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-27": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-28": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-29": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-30": {
+  "dex": [],
+  "muzim": [],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-07-31": {
+  "dex": [
+   "做合同"
+  ],
+  "muzim": [
+   "做合同 （卧槽周末再做吧ㅠ）",
+   "M 产出反馈",
+   "D 补上昨天的pitch",
+   "D 跟进砍价"
+  ],
+  "moonlex": [],
+  "other": []
+ },
+ "2026-11-19": {
+  "dex": [
+   "Bea 11-21 发布准备：caption 改码 + 发票确认",
+   "Sebastian 广告代码×2 + 发票",
+   "lavielocale 视频开头反馈",
+   "wendy.injapan 催 V1 视频",
+   "Tamar_kursua V1 脚本（周四给）",
+   "byamandabernardo 催 V1 视频",
+   "marzia 合同 + 意大利收货安排",
+   "littlechickenstudio 置换回复",
+   "oliviamontre 婉拒",
+   "ot.lorena 逾期付款核查",
+   "二代发货：wendy.injapan / noah.karahman / Sailingwiththelittles"
+  ],
+  "muzim": [
+   "lukemiani V1 视频反馈",
+   "Connor McCaskill V1 视频细节确认",
+   "Matt Johnson V3 视频审核",
+   "TechInBlack V3 脚本审核",
+   "techunboxingreviews V2 脚本（协助 Chloe 补两条）",
+   "Terry Warfield V1 脚本审核"
+  ],
+  "moonlex": [],
+  "other": []
+ }
+};
+
+function todayStr(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function weekday(s){ return "周"+"日一二三四五六"[new Date(s+"T00:00:00").getDay()]; }
+function save(st){ localStorage.setItem(LSKEY, JSON.stringify(st)); }
+function blankDay(){ return {dex:[],muzim:[],moonlex:[],other:[]}; }
+function mkItems(arr, pfx){ let n=0; return (arr||[]).map(t=>({id:pfx+(n++), text:t, done:false})); }
+function mergeDay(dayObj, secs, pfx){
+  for(const k of ["dex","muzim","moonlex","other"]){
+    if(!dayObj[k]) dayObj[k]=[];
+    for(const t of (secs[k]||[])){
+      if(!dayObj[k].some(i=>i.text===t)) dayObj[k].push({id:pfx+Math.random().toString(36).slice(2,8), text:t, done:false, arc:true});
+    }
+  }
+}
+function load(){
+  let st;
+  try{ st = JSON.parse(localStorage.getItem(LSKEY)); }catch(e){ st=null; }
+  if(!st || !st.days){
+    st = {days:{}};
+    for(const [date, secs] of Object.entries(SEED)){
+      st.days[date] = {};
+      let n=0;
+      for(const k of ["dex","muzim","moonlex"]) st.days[date][k] = mkItems(secs[k], "seed"+(n++));
+    }
+    st.archv = 0;
+  }
+  // 旧版 urgent 分区迁移
+  for(const date of Object.keys(st.days)){
+    const day = st.days[date];
+    if(Array.isArray(day.urgent)){
+      day.muzim = day.muzim || [];
+      const hot = day.urgent.map(i=>({...i, text: i.text.startsWith("🔴")? i.text : "🔴 "+i.text}));
+      day.muzim = hot.concat(day.muzim);
+      delete day.urgent;
+    }
+  }
+  // 存档合并（幂等：按文本去重）
+  if(st.archv !== AVERSION){
+    const merged = {};
+    for(const [date, secs] of Object.entries(ARCHIVE)) merged[date] = secs;
+    for(const [date, secs] of Object.entries(SEED)) merged[date] = secs;
+    for(const [date, secs] of Object.entries(merged)){
+      if(!st.days[date]) st.days[date] = blankDay();
+      mergeDay(st.days[date], secs, "arc");
+    }
+    st.archv = AVERSION;
+  }
+  // 完成状态与等待备注（只前进不后退）
+  for(const [date, ups] of Object.entries(UPDATES)){
+    if(!st.days[date]) st.days[date] = blankDay();
+    for(const u of ups){
+      let target = null, tSec = null;
+      for(const k of ["dex","muzim","moonlex","other"]){
+        const arr = st.days[date][k]||[];
+        const hit = arr.find(i=>u.match && i.text.includes(u.match));
+        if(hit){ target=hit; tSec=k; break; }
+      }
+      if(u.add){
+        for(const k of ["dex","muzim","moonlex","other"]){
+          const arr = st.days[date][k]||[];
+          if(arr.some(i=>i.text===u.add)) { target = target || arr.find(i=>i.text===u.add); tSec = tSec||k; }
+        }
+        if(!target || target.text!==u.add){
+          (st.days[date].dex = st.days[date].dex||[]).push({id:"upd"+Math.random().toString(36).slice(2,8), text:u.add, done:!!u.done, arc:true});
+          if(!target) { target = st.days[date].dex[st.days[date].dex.length-1]; tSec="dex"; }
+        }
+      }
+      if(target && u.done) target.done = true;
+      if(u.note && target){
+        const arr = st.days[date][tSec]||[];
+        if(!arr.some(i=>i.text===u.note)){
+          const idx = arr.indexOf(target);
+          arr.splice(idx<0?arr.length:idx+1, 0, {id:"upd"+Math.random().toString(36).slice(2,8), text:u.note, done:false, arc:true});
+        }
+      }
+    }
+  }
+  save(st);
+  return st;
+}
+let state = load();
+let curDate = todayStr();
+let uidc = 0;
+function uid(){ return "u"+Date.now().toString(36)+(uidc++); }
+function dayItems(date, key){
+  if(!state.days[date]) state.days[date]=blankDay();
+  if(!state.days[date][key]) state.days[date][key]=[];
+  return state.days[date][key];
+}
+function visibleSections(date){
+  return SECTIONS.filter(s=> s.key!=="other" || dayItems(date,"other").length>0);
+}
+
+function render(){
+  document.getElementById("dtLabel").textContent =
+    (parseInt(curDate.slice(5,7)))+"月"+parseInt(curDate.slice(8,10))+"日 "+weekday(curDate);
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+  for(const sec of visibleSections(curDate)){
+    const items = dayItems(curDate, sec.key);
+    const undone = items.filter(i=>!i.done).length;
+    const col = document.createElement("div");
+    col.className = "col "+(sec.key==="other"?"moonlex":sec.key);
+    col.innerHTML = `<h2>${sec.label}<span class="count">${undone} 待办</span></h2>`;
+    const list = document.createElement("div");
+    list.dataset.sec = sec.key;
+    if(items.length===0){
+      const e = document.createElement("div");
+      e.className="empty"; e.textContent = curDate===todayStr() ? "暂无，下面可添加" : "这一天没有记录";
+      list.appendChild(e);
+    }
+    for(const it of items){
+      list.appendChild(renderItem(it, sec.key));
+    }
+    col.appendChild(list);
+    const add = document.createElement("div");
+    add.className = "addbox";
+    add.innerHTML = `<input placeholder="添加一条…（开头加 🔴 可标紧急）" data-sec="${sec.key}"><button data-sec="${sec.key}">＋</button>`;
+    add.querySelector("button").onclick = ()=>addItem(sec.key, add.querySelector("input"));
+    add.querySelector("input").addEventListener("keydown", e=>{ if(e.key==="Enter") addItem(sec.key, e.target); });
+    col.appendChild(add);
+    board.appendChild(col);
+  }
+  bindDnD();
+}
+function renderItem(it, sec){
+  const el = document.createElement("div");
+  el.className = "item"+(it.done?" done":"")+(it.text.startsWith("🔴")?" hot":"")+(it.text.startsWith("⏳")?" sub":"");
+  el.draggable = true;
+  el.dataset.id = it.id; el.dataset.sec = sec;
+  const cb = document.createElement("div");
+  cb.className="cb"; cb.textContent = it.done ? "✓" : "";
+  cb.onclick = ()=>{ it.done=!it.done; save(state); render(); };
+  const txt = document.createElement("div");
+  txt.className="txt"; txt.textContent = it.text;
+  txt.ondblclick = ()=>{
+    const nv = prompt("编辑这条 todo：", it.text);
+    if(nv!==null && nv.trim()){ it.text = nv.trim(); save(state); render(); }
+  };
+  const sub = document.createElement("button");
+  sub.className="del"; sub.textContent="↳"; sub.title="添加子备注";
+  sub.onclick = ()=>{
+    let nv = prompt("子备注内容（自动加 ⏳ 前缀）：");
+    if(nv!==null && nv.trim()){
+      nv = nv.trim();
+      if(!nv.startsWith("⏳")) nv = "⏳ "+nv;
+      const arr = dayItems(curDate, sec);
+      const i = arr.findIndex(x=>x.id===it.id);
+      arr.splice(i<0?arr.length:i+1, 0, {id:uid(), text:nv, done:false});
+      save(state); render();
+    }
+  };
+  const del = document.createElement("button");
+  del.className="del"; del.textContent="×"; del.title="删除";
+  del.onclick = ()=>{
+    const arr = dayItems(curDate, sec);
+    const i = arr.findIndex(x=>x.id===it.id);
+    if(i>-1){ arr.splice(i,1); save(state); render(); }
+  };
+  el.append(cb, txt, sub, del);
+  return el;
+}
+function addItem(sec, input){
+  const v = input.value.trim();
+  if(!v) return;
+  dayItems(curDate, sec).push({id:uid(), text:v, done:false});
+  input.value=""; save(state); render();
+}
+let dragCtx = null;
+function bindDnD(){
+  document.querySelectorAll(".item").forEach(el=>{
+    el.addEventListener("dragstart", ()=>{ dragCtx={id:el.dataset.id, sec:el.dataset.sec}; el.classList.add("dragging"); });
+    el.addEventListener("dragend", ()=>{ el.classList.remove("dragging"); document.querySelectorAll(".dropover").forEach(x=>x.classList.remove("dropover")); });
+    el.addEventListener("dragover", e=>{ e.preventDefault(); el.classList.add("dropover"); });
+    el.addEventListener("dragleave", ()=>el.classList.remove("dropover"));
+    el.addEventListener("drop", e=>{
+      e.preventDefault(); el.classList.remove("dropover");
+      if(!dragCtx) return;
+      const fromArr = dayItems(curDate, dragCtx.sec);
+      const fi = fromArr.findIndex(x=>x.id===dragCtx.id);
+      if(fi<0) return;
+      const [moved] = fromArr.splice(fi,1);
+      const toSec = el.dataset.sec;
+      const toArr = dayItems(curDate, toSec);
+      const ti = toArr.findIndex(x=>x.id===el.dataset.id);
+      toArr.splice(ti<0?toArr.length:ti, 0, moved);
+      save(state); render();
+    });
+  });
+}
+function fuzzy(q, t){
+  q=q.toLowerCase(); t=t.toLowerCase();
+  if(t.includes(q)) return true;
+  let i=0;
+  for(const ch of t){ if(ch===q[i]) i++; if(i===q.length) return true; }
+  return false;
+}
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function hl(t, q){
+  const e = esc(t);
+  if(!q || !t.toLowerCase().includes(q.toLowerCase())) return e;
+  const i = t.toLowerCase().indexOf(q.toLowerCase());
+  return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length));
+}
+function doSearch(){
+  const q = document.getElementById("q").value.trim();
+  const res = document.getElementById("results");
+  const board = document.getElementById("board");
+  if(!q){ res.classList.remove("show"); res.innerHTML=""; board.style.display=""; return; }
+  const hits = [];
+  for(const date of Object.keys(state.days).sort().reverse()){
+    const dayHits = [];
+    for(const sec of SECTIONS){
+      for(const it of (state.days[date][sec.key]||[])){
+        if(fuzzy(q, it.text)) dayHits.push({sec, it});
+      }
+    }
+    if(dayHits.length) hits.push({date, dayHits});
+  }
+  board.style.display="none";
+  res.classList.add("show");
+  if(!hits.length){ res.innerHTML = `<div class="noresult">没有找到「${esc(q)}」相关的 todo</div>`; return; }
+  res.innerHTML = hits.map(h=>{
+    const rows = h.dayHits.map(x=>`<div class="resitem${x.it.done?" done":""}"><span class="tag ${x.sec.key==="other"?"moonlex":x.sec.key}">${x.sec.label}</span><span class="t">${hl(x.it.text,q)}</span></div>`).join("");
+    return `<div class="resday"><div class="d">📅 ${h.date} ${weekday(h.date)}</div>${rows}</div>`;
+  }).join("");
+}
+function shift(days){
+  const d = new Date(curDate+"T00:00:00");
+  d.setDate(d.getDate()+days);
+  curDate = todayStr(d);
+  document.getElementById("q").value=""; doSearch();
+  render();
+}
+document.getElementById("prevD").onclick = ()=>shift(-1);
+document.getElementById("nextD").onclick = ()=>shift(1);
+document.getElementById("todayBtn").onclick = ()=>{ curDate=todayStr(); document.getElementById("q").value=""; doSearch(); render(); };
+document.getElementById("q").addEventListener("input", doSearch);
+render();
+</script>
+</body>
+</html>
