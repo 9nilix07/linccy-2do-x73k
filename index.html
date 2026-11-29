@@ -2343,11 +2343,17 @@ function bindDnD(){
       const fromArr = dayItems(curDate, dragCtx.sec);
       const fi = fromArr.findIndex(x=>x.id===dragCtx.id);
       if(fi<0) return;
-      const [moved] = fromArr.splice(fi,1);
+      // 母项连同其后连续的 ⏳ 子备注作为一整组移动
+      let groupLen = 1;
+      if(!fromArr[fi].text.startsWith("⏳")){
+        while(fi+groupLen<fromArr.length && fromArr[fi+groupLen].text.startsWith("⏳")) groupLen++;
+      }
+      const group = fromArr.splice(fi, groupLen);
       const toSec = el.dataset.sec;
       const toArr = dayItems(curDate, toSec);
-      const ti = toArr.findIndex(x=>x.id===el.dataset.id);
-      toArr.splice(ti<0?toArr.length:ti, 0, moved);
+      let ti = toArr.findIndex(x=>x.id===el.dataset.id);
+      if(ti<0) ti = toArr.length;
+      toArr.splice(ti, 0, ...group);
       save(state); render();
     });
   });
