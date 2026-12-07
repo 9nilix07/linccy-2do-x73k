@@ -105,6 +105,12 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
   <footer>勾选与编辑保存在本浏览器 · 🔴 为紧急置顶 · 每天早上由哈基米更新当天 todo</footer>
 </div>
 <script>
+// 版本自检：远端版本与本地不一致则强制刷新拿新文件
+fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
+  if(v.v && String(v.v)!=='16'){ location.replace(location.pathname+'?v='+v.v); }
+}).catch(()=>{});
+</script>
+<script>
 const SECTIONS = [
   {key:"dex",    label:"DEX"},
   {key:"muzim",  label:"Muzim"},
@@ -112,7 +118,7 @@ const SECTIONS = [
   {key:"other",  label:"其他"}
 ];
 const LSKEY = "linccy2do.v1";
-const AVERSION = 15;
+const AVERSION = 16;
 const SEED = {
  "2026-11-26": {
   "dex": [
