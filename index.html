@@ -107,7 +107,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
 <script>
 // 版本自检：远端版本与本地不一致则强制刷新拿新文件
 fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v.v && String(v.v)!=='16'){ location.replace(location.pathname+'?v='+v.v); }
+  if(v.v && String(v.v)!=='17'){ location.replace(location.pathname+'?v='+v.v); }
 }).catch(()=>{});
 </script>
 <script>
@@ -118,7 +118,7 @@ const SECTIONS = [
   {key:"other",  label:"其他"}
 ];
 const LSKEY = "linccy2do.v1";
-const AVERSION = 16;
+const AVERSION = 17;
 const SEED = {
  "2026-11-26": {
   "dex": [
@@ -313,7 +313,9 @@ const SEED = {
    "ania_hold：回复了反馈+WeTransfer 发了视频——审核",
    "nicolelouuise：对 dedicated+跨平台+bio+3 个月付费使用权给出报价——评估砍价",
    "Daniella：双语寻宝 hunt 详细大纲已到——确认可拍",
-   "BenTested（750K 测评号）主动找上门：Kevin 已回 affiliate 10%——跟进即可"
+   "BenTested（750K 测评号）主动找上门：Kevin 已回 affiliate 10%——跟进即可",
+   "daniellamfernandez 寻宝脚本：审核意见已给（寻宝接 Daily Missions/纸清单换 Parent App/加 Jot Pad 或 Voice Notes）——待发英文反馈",
+   "Jacqueline（Florencia 双语）脚本：Kevin 4 条+我 6 条创意意见已给——待整合发英文反馈"
   ],
   "muzim": [
    "🔴 techunboxingreviews：成片已到待审+新要求折扣码（除了 tracking link 还要 code）——审核成片+折扣码决策",
@@ -324,7 +326,13 @@ const SEED = {
    "⏳ harrybunton｜报价 $7,500（1 Reel+3 个月付费+12 个月 organic）｜建议回 $4,500–5,000",
    "⏳ olesyaromano｜对方底线 $7,200｜待你定：回 $5,500–6,000 或砍 scope 到 $5K",
    "Techdad：对 Candle X 感兴趣（上次 Muzim 合作很顺）——推进报价",
-   "lifewithryleee：Rylee 没空，推荐两位博主（Samya Mohamed 等）——核实量级后加入候选"
+   "lifewithryleee：Rylee 没空，推荐两位博主（Samya Mohamed 等）——核实量级后加入候选",
+   "🔴 砍价谈判新增 ×2（按 Zoe 新方向：T1 只留 TechUtopia，IG 转 T3/T4 场景号）",
+   "⏳ heyMikeHanna（YT 110K 睡眠垂类）｜要价 dedicated $10K｜你定了要 dedicated：开局 $2,500／目标 $3,500／底线 $4,200 flat（含 organic 12mo + paid 1mo）",
+   "⏳ harrybunton｜受众澳洲 45%+男性 72% 错配｜开局 $1,800／目标 $2,200-2,500／底线 $2,900；先要 audience insights",
+   "itsdestene_：核实结果——非 Hatch 商单是 Hatch 用户｜待验真（受众/播放/评论）后可 pitch",
+   "DolFinContent roster 已筛 12 位（一档 5：65/281/345/369/419 行；二档 7：4/5/62/86/107/230/247 行）——你按行号核实中",
+   "Zoe 新方向 IG 搜人：按关键词库搜轮班医护/新手妈妈/起床困难 T3/T4 号，名单发我过筛"
   ]
  }
 };
