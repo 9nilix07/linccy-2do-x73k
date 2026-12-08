@@ -107,7 +107,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
 <script>
 // 版本自检：远端版本与本地不一致则强制刷新拿新文件
 fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v.v && String(v.v)!=='17'){ location.replace(location.pathname+'?v='+v.v); }
+  if(v.v && String(v.v)!=='18'){ location.replace(location.pathname+'?v='+v.v); }
 }).catch(()=>{});
 </script>
 <script>
@@ -118,7 +118,7 @@ const SECTIONS = [
   {key:"other",  label:"其他"}
 ];
 const LSKEY = "linccy2do.v1";
-const AVERSION = 17;
+const AVERSION = 18;
 const SEED = {
  "2026-11-26": {
   "dex": [
@@ -333,6 +333,26 @@ const SEED = {
    "itsdestene_：核实结果——非 Hatch 商单是 Hatch 用户｜待验真（受众/播放/评论）后可 pitch",
    "DolFinContent roster 已筛 12 位（一档 5：65/281/345/369/419 行；二档 7：4/5/62/86/107/230/247 行）——你按行号核实中",
    "Zoe 新方向 IG 搜人：按关键词库搜轮班医护/新手妈妈/起床困难 T3/T4 号，名单发我过筛"
+  ]
+ },
+ "2026-12-08": {
+  "dex": [
+   "🔴 Tamar 再次催付款——查状态给准信（已催多轮）",
+   "daniellamfernandez / Jacqueline 两版脚本反馈：英文反馈稿待发出"
+  ],
+  "muzim": [
+   "🔴 Top5Gadgets 设备救不活（troubleshooting 全试完仍连不上）——第四台故障案例，打包报产品要求换机",
+   "TechInBlack 坏机退回流程已闭环 ✅（Tad 确认）"
+  ],
+  "moonlex": [
+   "🔴 砍价谈判 ×4（最新战况）",
+   "⏳ heyMikeHanna｜经纪回：$3,200 dedicated 做不了，rates firm｜决策：加到 $3,500-4,200 或挂起",
+   "⏳ Erin Lawrence｜节后降价+1 月初有档期｜跟进新报价",
+   "⏳ ang.diaries_｜报价 1 Reel $5,000+Story（量级待核）｜评估砍价",
+   "⏳ olesyaromano｜对方礼貌收尾（谈崩/我方放弃）——归档",
+   "melanieyu.zc：对 Candle X 感兴趣（morning 场景）——推进问报价",
+   "itsannacain：经纪发来 media kit——读+评估",
+   "lifewithryleee 经纪推 2 位 NA 博主（Beth Bice 等）——初筛"
   ]
  }
 };
