@@ -107,7 +107,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
 <script>
 // 版本自检：远端版本与本地不一致则强制刷新拿新文件
 fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v.v && String(v.v)!=='18'){ location.replace(location.pathname+'?v='+v.v); }
+  if(v.v && String(v.v)!=='19'){ location.replace(location.pathname+'?v='+v.v); }
 }).catch(()=>{});
 </script>
 <script>
@@ -118,7 +118,7 @@ const SECTIONS = [
   {key:"other",  label:"其他"}
 ];
 const LSKEY = "linccy2do.v1";
-const AVERSION = 18;
+const AVERSION = 19;
 const SEED = {
  "2026-11-26": {
   "dex": [
@@ -354,9 +354,62 @@ const SEED = {
    "itsannacain：经纪发来 media kit——读+评估",
    "lifewithryleee 经纪推 2 位 NA 博主（Beth Bice 等）——初筛"
   ]
+ },
+ "2026-12-09": {
+  "dex": [
+   "🔴 Erika Silva 视频已上线（reel 已发）但发现 app 收费问是否含会员——今日回复会员安排",
+   "🔴 Sisen（noah.karahman）要求代付其个人 Svea 关税发票 421 SEK（12-18 截止）——不付私人账户，先核实关税真实性再决策",
+   "【SN 收回】letshavefun.mommy：SN 声称已附但邮件无附件——回邮索取 SN 登记 + 指引 Routine Builder 位置",
+   "marlowe.and.phoenix 拒绝加拍/加 VO，要求按现版过审——决策：批现版上线 or 坚持修改",
+   "hewoitsange 创意概念（户外探索 walk + Dex Pro 学语言）——审核方向后回复",
+   "⏳ wendy.inJapan 初版视频草稿今明到——准备审核",
+   "my_busy_kid（600K IG）主动回来谈 2027 春夏档期——回复口径 + 登记候选",
+   "新上门 @elizabeth8i8（39.5K，Miami 双语妈妈，付费合作）——回复要 media kit + rates"
+  ],
+  "muzim": [
+   "🔴 Terry Warfield L1 连不上新 Mac（USB token error + 蓝牙固件不支持）——转技术支持，今日回复",
+   "Kofi Yeboah outline 到（hub-first 方向）——审核；他明确拒 Comic Generation（受众反生成式 AI）——决策方向",
+   "⏳ PhotoJoseph 排期推到明天出脚本——跟踪",
+   "⏳ lukemiani 等 raw files + 视频改标题（Chloe 已催本周内）——跟踪"
+  ],
+  "moonlex": [
+   "🔴 砍价谈判 ×7（报价全部回笼，方案如下）",
+   "⏳ melanieyu.zc｜对方 $2,300 打包或 $1,200 小范围｜开 $1,200 含 12mo organic，目标 $1,400-1,600，底线 $1,800",
+   "⏳ harrybunton｜对方 $3,500｜先核 US 受众占比（ITA 号），合格则目标 $3,000，底线 $3,500",
+   "⏳ ang.diaries_｜对方 $2,000｜开 $1,300，目标 $1,500，底线 $1,700；12-21 前锁定（Palette 12/21-1/1 休假）",
+   "⏳ nataliacondonn｜对方 $8,000（T4 68K 离谱价）｜开 $1,000，目标 $1,300，底线 $1,500，不让则 pass；12-21 前定（对方 12/22 休假）",
+   "⏳ lifewithryleee｜对方 $2,600｜开 $1,600，目标 $1,900，底线 $2,200；去 Story frames 或缩 paid usage 换价",
+   "⏳ heyMikeHanna｜dedicated $10K / integration $5K + usage 另计｜只谈 integration：开 $2,500 含 30 天 paid，目标 $3,000-3,500，底线 $4,000；不 flex 则挂起",
+   "⏳ _ohsimplynay｜对方 $2,000（reel+30d bio+30d Meta paid），压到 $1,200+3mo paid 就退出｜接 30 天 paid 结构：开 $1,200，目标 $1,300-1,400，底线 $1,500",
+   "Erin Lawrence：Vicente 说周末前回——跟踪",
+   "Nomadatoast 问 campaign timeline——回复 mid-Jan 口径",
+   "⏳ TechUtopia（DailyTested）回 ❤️ 表情——跟踪正式回复"
+  ]
  }
 };
 const UPDATES = {
+ "2026-12-08": [
+  {
+   "match": "melanieyu.zc：对 Candle X 感兴趣",
+   "done": true,
+   "note": "⏳ 已回价 $2,300 打包，还价方案见 12-09（Melanie）"
+  },
+  {
+   "match": "ang.diaries_｜报价 1 Reel $5,000",
+   "done": true,
+   "note": "⏳ 对方降至 $2,000 含 usage，还价方案见 12-09（Ang）"
+  },
+  {
+   "match": "Erin Lawrence｜节后降价",
+   "done": true,
+   "note": "⏳ Vicente 周末前回新口径（Erin）"
+  },
+  {
+   "match": "heyMikeHanna｜经纪回",
+   "done": true,
+   "note": "⏳ 最新价 dedicated $10K/integration $5K+usage 另计，方案见 12-09（Mike）"
+  }
+ ],
  "2026-11-30": [
   {
    "match": "marlowe.and.phoenix",
