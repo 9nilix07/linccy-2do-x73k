@@ -107,7 +107,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
 <script>
 // 版本自检：远端版本与本地不一致则强制刷新拿新文件
 fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v.v && String(v.v)!=='19'){ location.replace(location.pathname+'?v='+v.v); }
+  if(v.v && String(v.v)!=='20'){ location.replace(location.pathname+'?v='+v.v); }
 }).catch(()=>{});
 </script>
 <script>
@@ -118,7 +118,7 @@ const SECTIONS = [
   {key:"other",  label:"其他"}
 ];
 const LSKEY = "linccy2do.v1";
-const AVERSION = 19;
+const AVERSION = 20;
 const SEED = {
  "2026-11-26": {
   "dex": [
@@ -385,9 +385,84 @@ const SEED = {
    "Nomadatoast 问 campaign timeline——回复 mid-Jan 口径",
    "⏳ TechUtopia（DailyTested）回 ❤️ 表情——跟踪正式回复"
   ]
+ },
+ "2026-12-10": {
+  "dex": [
+   "🔴【SN 收回】wendy.inJapan：SN=DEXB25A-K7M8J7（12-08 邮件已发）——登记归档；Dex Pro 注册邮箱未见，回信追补",
+   "🔴 brookehugcreates 收到两台 Dex Pro（疑似多发）——核实发货记录，今日回复回收/赠予口径；她另求赠 unlimited 订阅权限——决策",
+   "wendy.inJapan 初版视频草稿已到（12-09 Drive 链接）——审核",
+   "brookehugcreates 拍摄 12-12、草稿 12-16（Day1/2/3：Routine Builder+Parent App 语音目标+惊喜奖励）——排进审核日历",
+   "marlubijang 已上线 ✅：IG/TikTok/FB 链接+双平台 ad code 全齐——归档；她问能否自发西语内容——回复口径",
+   "【SN 收回】letshavefun.mommy：SN 附件仍未收到——继续追 SN + 指引 Routine Builder 位置",
+   "leahlucys 经纪 Abbie 推新候选 Elle Fryer（@elllefryer，1 月预产期，newborn+母亲节角度）——评估回复（Q1 候选池）",
+   "⏳ noah.karahman 关税异议已回复——跟踪收货 + 收 SN/注册邮箱",
+   "⏳ marlowe.and.phoenix 现版过审决策——跟踪拍板"
+  ],
+  "muzim": [
+   "🔴 blackjacktek（Leo）视频成品已到（Drive 链接）——今日审核",
+   "techunboxingreviews V2 修改中（已坚持我方选定标题/缩略图+追踪链接占位+Christmas Sale 口径）——等 V2 二审",
+   "TechlnBlack（Tad）两天两催 CES 合作答复——回复 CES 口径（与 Vocci slots 协调结果）；设备已到英国待派送",
+   "⏳ lukemiani 标题已改 ✅——等 raw files（Shane 说随后发）",
+   "⏳ Terry Warfield 固件修复 ✅——草稿 1-2 天内到",
+   "⏳ PhotoJoseph 脚本——跟踪"
+  ],
+  "moonlex": [
+   "✅ lifewithryleee 成交 $2,000（reel+bio+co-post+organic+1mo paid）——发协议至 DolFinContent LLC（签署人 Eliott Wahba）锁档期",
+   "melanieyu.zc 降至 $1,900（我方 $1,700）——建议回 final $1,800（=她单条 Reel 标准价，保留全部交付+12mo organic）；再不降按底线纪律撤",
+   "nataliacondonn 经纪求加价（$8,000 vs 我方 $1,000）——升到 $1,300（以缩 paid usage 换价），底线 $1,500；12-21 前锁定（对方 12/22-1/4 休假）",
+   "heyMikeHanna 经纪不再 flex（integration $5K+paid $2K/30d+organic 另计，全包约 $7K+）——超底线 $4K，建议礼貌挂起留 Q1 口子",
+   "thetechbadgerr（Gus，T2·815K·UK，既往 €3,500）：CES 已满，报 the_techlabb 单帖 £3K 或大号二月档——先要 the_techlabb 数据再评；大号档期错过 mid-Jan，问品牌方 Q1 波次预算"
+  ]
  }
 };
 const UPDATES = {
+ "2026-12-09": [
+  {
+   "match": "⏳ wendy.inJapan 初版视频草稿今明到",
+   "done": true,
+   "note": "⏳ 草稿已到（12-09 Drive 链接），审核见 12-10（wendy）"
+  },
+  {
+   "match": "⏳ lukemiani 等 raw files + 视频改标题",
+   "done": true,
+   "note": "⏳ 标题已改 ✅，等 raw files（Shane 12-09 确认）"
+  },
+  {
+   "match": "🔴 Terry Warfield L1 连不上新 Mac",
+   "done": true,
+   "note": "⏳ 固件修复 ✅，草稿 1-2 天内到（Terry）"
+  },
+  {
+   "match": "⏳ melanieyu.zc｜对方 $2,300 打包",
+   "done": true,
+   "note": "⏳ 对方降至 $1,900，还价方案见 12-10（Melanie）"
+  },
+  {
+   "match": "⏳ lifewithryleee｜对方 $2,600",
+   "done": true,
+   "note": "⏳ 成交 $2,000 ✅，发协议见 12-10（Rylee）"
+  },
+  {
+   "match": "⏳ nataliacondonn｜对方 $8,000",
+   "done": true,
+   "note": "⏳ 经纪求加价，还价方案见 12-10（Natalia）"
+  },
+  {
+   "match": "⏳ heyMikeHanna｜dedicated $10K",
+   "done": true,
+   "note": "⏳ 经纪不再 flex fixed fees，处置见 12-10（Mike）"
+  },
+  {
+   "match": "my_busy_kid（600K IG）主动回来谈 2027",
+   "done": true,
+   "note": "⏳ 已收尾，登记 2027 春夏候选池（Arwa）"
+  },
+  {
+   "match": "🔴 Sisen（noah.karahman）要求代付其个人 Svea 关税发票",
+   "done": true,
+   "note": "⏳ 关税口径已回复，跟踪收货 + 收 SN（Sisen）"
+  }
+ ],
  "2026-12-08": [
   {
    "match": "melanieyu.zc：对 Candle X 感兴趣",
