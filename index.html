@@ -107,7 +107,9 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#B9B0A2}
 <script>
 // 版本自检：远端版本与本地不一致则强制刷新拿新文件
 fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v.v && String(v.v)!=='20'){ location.replace(location.pathname+'?v='+v.v); }
+  // 回调异步执行时 AVERSION 已定义；已带正确版本参数则不重复刷新
+  var cur = new URLSearchParams(location.search).get('v');
+  if(v.v && String(v.v)!==String(AVERSION) && cur!==String(v.v)){ location.replace(location.pathname+'?v='+v.v); }
 }).catch(()=>{});
 </script>
 <script>
