@@ -2697,7 +2697,7 @@ function load(){
 let state = load();
 let curDate = todayStr();
 // 当天无数据时回落到最近有记录的一天
-(function(){ if(DATA[curDate]) return; const ks=Object.keys(DATA).sort(); for(let i=ks.length-1;i>=0;i--){ if(ks[i]<=curDate){ curDate=ks[i]; return; } } if(ks.length) curDate=ks[ks.length-1]; })();
+(function(){ if(SEED[curDate]) return; const ks=Object.keys(SEED).sort(); for(let i=ks.length-1;i>=0;i--){ if(ks[i]<=curDate){ curDate=ks[i]; return; } } if(ks.length) curDate=ks[ks.length-1]; })();
 let uidc = 0;
 function uid(){ return "u"+Date.now().toString(36)+(uidc++); }
 function dayItems(date, key){
